@@ -51,6 +51,7 @@ const ContactSection = () => {
       { y: 15 },
       {
         y: 0,
+        immediateRender: false,
         stagger: 0.05,
         duration: 0.7,
         ease: "power2.out",

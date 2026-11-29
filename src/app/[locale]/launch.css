@@ -29,6 +29,27 @@
   height: 1px;
   background: linear-gradient(90deg, var(--accent-blue), var(--line));
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > *, .hero-portrait {
+    animation: hero-arrives 0.8s cubic-bezier(.16, 1, .3, 1) backwards;
+  }
+  .hero-content > * {
+    animation-delay: calc((sibling-index() - 1) * 55ms);
+  }
+  .hero-portrait {
+    animation-delay: 275ms;
+  }
+  .chapter-track {
+    transform-origin: left;
+    animation: chapter-track-arrives 1s ease-in-out;
+  }
+}
+@keyframes hero-arrives {
+  from { transform: translateY(18px); }
+}
+@keyframes chapter-track-arrives {
+  from { transform: scaleX(0); }
+}
 .career-year span {
   display: inline-block;
   animation: year-arrives 0.3s ease-out;

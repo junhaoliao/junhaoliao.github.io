@@ -1,5 +1,7 @@
 /** Shared constants used across multiple components. */
 
+export const THEME_COLORS = { light: "#f9fafc", dark: "#050d17" } as const;
+
 /** Logo image className presets for timeline items. */
 export const LOGO_CLASSES = {
   FILL: "size-full object-cover rounded-full",

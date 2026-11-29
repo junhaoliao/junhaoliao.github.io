@@ -159,15 +159,14 @@ export default function ExperienceSection() {
       const railTop = rail.current!.getBoundingClientRect().top;
       stops = dots.map((dot) => dot.getBoundingClientRect().top + dot.offsetHeight / 2 - railTop);
       length = stops.at(-1)! - stops[0];
-      fill.style.top = `${stops[0]}px`;
-      fill.style.height = `${length}px`;
 
       // Chapter links align each role where the first role sits on entering the section.
       const sectionInset = parseFloat(getComputedStyle(element).scrollMarginTop);
-      element.style.setProperty(
-        "--milestone-inset",
-        `${sectionInset + railTop - element.getBoundingClientRect().top}px`,
-      );
+      const milestoneInset = sectionInset + railTop - element.getBoundingClientRect().top;
+
+      fill.style.top = `${stops[0]}px`;
+      fill.style.height = `${length}px`;
+      element.style.setProperty("--milestone-inset", `${milestoneInset}px`);
     };
     const update = ({ progress }: ScrollTrigger) => {
       const cursor = stops[0] + progress * length;

@@ -2,11 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import { HOME_CLASSES } from "@/lib/constants";
-import { useRef } from "react";
 import Image from "next/image";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowDownRight, MapPin } from "lucide-react";
-import { gsap, useMotionGSAP } from "@/lib/gsap";
 
 const chapters = [
   { id: "yscope_mgr", name: "YScope" },
@@ -16,27 +14,9 @@ const chapters = [
 
 export default function HeroSection() {
   const { t } = useTranslation();
-  const hero = useRef<HTMLElement>(null);
-
-  useMotionGSAP(() => {
-    gsap.from(".hero-content > *, .hero-portrait", {
-      y: 18,
-      duration: 0.8,
-      stagger: 0.055,
-      ease: "power3.out",
-      clearProps: "transform",
-    });
-    gsap.from(".chapter-track", {
-      scaleX: 0,
-      duration: 1,
-      ease: "power2.inOut",
-      transformOrigin: "left",
-      clearProps: "transform",
-    });
-  }, hero);
 
   return (
-    <section ref={hero} id="hero" className="hero launch-hero" data-enter="">
+    <section id="hero" className="hero launch-hero" data-enter="">
       <div
         className={cn(
           HOME_CLASSES.wrap,
@@ -86,6 +66,7 @@ export default function HeroSection() {
             width={300}
             height={300}
             priority
+            fetchPriority="high"
             alt={t("hero.name")}
           />
         </div>

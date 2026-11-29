@@ -1,5 +1,6 @@
 "use client";
 
+import { THEME_COLORS } from "@/lib/constants";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -9,7 +10,7 @@ const ThemeColor = () => {
 
   useEffect(() => {
     const syncColor = () => {
-      const background = getComputedStyle(document.body).backgroundColor;
+      const background = document.documentElement.classList.contains("dark") ? THEME_COLORS.dark : THEME_COLORS.light;
       document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
         meta.content = background;
       });

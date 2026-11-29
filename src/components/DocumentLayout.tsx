@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import "@/app/globals.css";
+import { THEME_COLORS } from "@/lib/constants";
 import ThemeColor from "@/components/ThemeColor";
 
 const inter = Inter({
@@ -41,8 +42,8 @@ export const metadata: Metadata = {
 // Initial colors match the CSS background tokens; ThemeColor follows manual choices after hydration.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#050d17" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
   ],
 };
 
