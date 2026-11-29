@@ -76,16 +76,23 @@ export default function ProjectsSection() {
               </a>
             </div>
           </div>
-          <div className="ictrl-display rounded-lg border border-[#687482] bg-[#171819] p-1 shadow-[0_14px_25px_#0005] md:rounded-[13px] md:p-2">
-            <Image
-              src="/images/ictrl-screenshot.webp"
-              className="w-full rounded-md"
-              width={1920}
-              height={1028}
-              alt="iCtrl"
-              sizes="(max-width: 767px) 84vw, 56vw"
+          <picture className="ictrl-display block rounded-lg border border-[#687482] bg-[#171819] p-1 shadow-[0_14px_25px_#0005] md:rounded-[13px] md:p-2">
+            <source
+              srcSet="/images/ictrl-screenshot-320.webp 320w,
+                      /images/ictrl-screenshot-576.webp 576w,
+                      /images/ictrl-screenshot-768.webp 768w,
+                      /images/ictrl-screenshot-1440.webp 1440w,
+                      /images/ictrl-screenshot.webp 1920w"
+              sizes="auto, (max-width: 767px) calc(100vw - 100px), min(48vw, 690px)"
             />
-          </div>
+            <Image
+              src="/images/ictrl-screenshot-576.webp"
+              className="w-full rounded-md"
+              width={576}
+              height={308}
+              alt="iCtrl"
+            />
+          </picture>
         </article>
         <div className="mt-[42px] grid gap-[clamp(32px,7vw,110px)] md:grid-cols-2 md:gap-x-6">
           <div>
