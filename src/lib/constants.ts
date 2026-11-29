@@ -7,11 +7,12 @@ export const LOGO_CLASSES = {
   WIDE: "w-8 h-4 sm:w-9 sm:h-5 object-contain",
 } as const;
 
-/** GSAP ScrollTrigger start positions shared across section animations. */
-export const SCROLL_TRIGGERS = {
-  HEADING: "top 85%",
-  ITEM: "top 75%",
-  LINE_START: "top 70%",
-  LINE_END: "80% 50%",
-  PUBLICATION: "top 90%",
+export const HOME_CLASSES = {
+  wrap: "mx-auto w-[calc(100%-40px)] md:w-[min(1280px,calc(100%-2*clamp(24px,6vw,100px)))]",
+  section:
+    "py-[clamp(74px,12vh,145px)] md:grid md:min-h-svh md:items-center md:py-[clamp(48px,7vh,84px)]",
+  heading: "text-[clamp(44px,5.7vw,84px)] font-[550] leading-[1.04] tracking-[-.074em]",
+  date: "font-mono text-[13px] leading-normal text-(--subtle)",
+  action:
+    "inline-flex min-h-[46px] items-center justify-center gap-[9px] text-[15px] font-[550] [&_svg]:size-[17px] [&_svg]:shrink-0",
 } as const;

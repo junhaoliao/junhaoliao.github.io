@@ -23,7 +23,7 @@ test("blog loads no homepage dictionary or animation code", () => {
   expect(scripts.length).toBeGreaterThan(0);
   const javascript = scripts.map((src) => fs.readFileSync(path.join("out", src), "utf8")).join("\n");
   for (const content of [html, javascript]) {
-    expect(content).not.toContain("Contributeur de");
+    expect(content).not.toContain("une application web simple de connexion à distance");
     expect(content).not.toContain("Get in Touch");
     expect(content).not.toContain("ScrollTrigger");
   }

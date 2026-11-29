@@ -12,7 +12,12 @@ const BlogLayout = async ({ children, params }: {
     <I18nProvider
       key={locale}
       language={URL_TO_INTERNAL[locale as UrlLocale]}
-      dictionary={{ nav: dictionary.nav, blog: dictionary.blog, footer: dictionary.footer }}
+      dictionary={{
+        nav: dictionary.nav,
+        hero: { name: dictionary.hero.name },
+        blog: dictionary.blog,
+        footer: dictionary.footer,
+      }}
     >
       {children}
     </I18nProvider>

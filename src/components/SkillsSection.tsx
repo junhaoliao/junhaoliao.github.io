@@ -1,129 +1,66 @@
 "use client";
 
-import { useRef } from "react";
-import { useTranslation } from "react-i18next";
-import { gsap, useMotionGSAP } from "@/lib/gsap";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { Code2, Globe, Cog } from "lucide-react";
-import { SCROLL_TRIGGERS } from "@/lib/constants";
+import { HOME_CLASSES } from "@/lib/constants";
+import Image from "next/image";
+import { useTranslation } from "react-i18next";
 
-const FEATURED_SKILLS = [
-  { key: "cpp", icon: Code2, color: "text-skill-systems" },
-  { key: "web", icon: Globe, color: "text-skill-web" },
-  { key: "rust", icon: Cog, color: "text-skill-rust" },
-] as const;
-
-const CATEGORY_KEYS = ["languages", "infrastructure", "hardware", "spoken"] as const;
-
-const SkillsSection = () => {
+export default function SkillsSection() {
   const { t } = useTranslation();
-  const container = useRef<HTMLElement>(null);
-
-  useMotionGSAP(
-    () => {
-      gsap.fromTo(".section-heading",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
-          scrollTrigger: { trigger: container.current, start: SCROLL_TRIGGERS.HEADING, toggleActions: "play none none reverse" },
-        },
-      );
-
-      gsap.utils.toArray<HTMLElement>(".skill-row").forEach((row, i) => {
-        gsap.fromTo(row,
-          { opacity: 0, x: i % 2 === 0 ? -60 : 60 },
-          {
-            opacity: 1, x: 0, duration: 0.8, ease: "power2.out",
-            scrollTrigger: { trigger: row, start: SCROLL_TRIGGERS.HEADING, toggleActions: "play none none reverse" },
-          },
-        );
-      });
-
-      gsap.fromTo(".category-grid",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: "power2.out",
-          scrollTrigger: { trigger: ".category-grid", start: SCROLL_TRIGGERS.HEADING, toggleActions: "play none none reverse" },
-        },
-      );
-    },
-    container,
-  );
-
   return (
-    <section id="skills" ref={container} className="py-32 lg:py-40 bg-muted/40 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 sm:mb-20">
-          <h2 className="section-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            {t("skills.title")}
-          </h2>
-        </div>
-
-        <div className="flex flex-col gap-12 sm:gap-16 mb-16 sm:mb-20">
-          {FEATURED_SKILLS.map(({ key, icon: Icon, color }, index) => (
-            <div
-              key={key}
-              className={cn("skill-row flex flex-col", index % 2 === 1 ? "items-end text-right" : "items-start text-left")}
-            >
-              <div className="flex items-center gap-4 mb-4">
-                <div className={cn("p-3 rounded-2xl bg-muted/60", color)}>
-                  <Icon className="size-8" />
-                </div>
-                <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+    <section id="skills" className={cn(HOME_CLASSES.section, "bg-(--surface)")}>
+      <div className={HOME_CLASSES.wrap}>
+        <h2 className={cn(HOME_CLASSES.heading, "section-heading mb-[clamp(32px,5vh,68px)]")}>
+          {t("skills.title")}
+        </h2>
+        <div className="grid gap-[clamp(28px,7vw,110px)] md:grid-cols-2 md:gap-x-6">
+          <div className="relative h-[clamp(175px,48vw,290px)] overflow-hidden rounded-[18px] md:h-auto md:min-h-[300px]">
+            <Image
+              alt=""
+              src="/images/display-board.webp"
+              className="object-cover object-[center_52%]"
+              fill
+              sizes="(max-width: 767px) 92vw, 40vw"
+            />
+          </div>
+          <div>
+            {["cpp", "web", "rust"].map((key) => (
+              <div
+                className="skill-row border-b border-(--line) py-[clamp(14px,2vh,25px)] first:pt-0"
+                key={key}
+              >
+                <h3 className="text-[clamp(24px,2.3vw,36px)] font-[560] tracking-[-.05em]">
                   {t(`skills.items.${key}.name`)}
                 </h3>
-              </div>
-              <div className={cn("flex flex-wrap gap-2 sm:gap-3", index % 2 === 1 && "justify-end")}>
-                {(t(`skills.items.${key}.tags`, { returnObjects: true }) as string[]).map(
-                  (tag) => (
-                    <Badge
-                      key={tag}
-                      variant="secondary"
-                      className="px-3 py-1 h-auto"
-                    >
-                      {tag}
-                    </Badge>
-                  ),
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="category-grid">
-          <Separator className="mb-16 opacity-50" />
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-8">
-            {t("skills.also")}
-          </p>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-            {CATEGORY_KEYS.map((cat) => (
-              <div key={cat}>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground mb-4">
-                  {t(`skills.categories.${cat}.title`)}
-                </h3>
-                <ul className="flex flex-col gap-2.5">
-                  {(
-                    t(`skills.categories.${cat}.items`, {
-                      returnObjects: true,
-                    }) as string[]
-                  ).map((item) => (
-                    <li
-                      key={item}
-                      className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-[5px] leading-[1.55] text-(--subtle)">
+                  {(t(`skills.items.${key}.tags`, { returnObjects: true }) as string[]).join(" · ")}
+                </p>
               </div>
             ))}
           </div>
         </div>
+        <div className="category-grid mt-[42px] grid grid-cols-4 gap-[25px] max-[851px]:grid-cols-2 max-md:gap-x-3.5 max-md:gap-y-6 max-[371px]:grid-cols-1">
+          {["languages", "infrastructure", "hardware", "spoken"].map((key) => (
+            <div key={key}>
+              <h3 className="mb-3 text-xl/normal font-semibold tracking-[-.035em]">
+                {t(`skills.categories.${key}.title`)}
+              </h3>
+              <ul>
+                {(t(`skills.categories.${key}.items`, { returnObjects: true }) as string[]).map(
+                  (item) => (
+                    <li
+                      key={item}
+                      className="mt-[5px] leading-[1.55] text-(--subtle) max-md:text-[15px]"
+                    >
+                      {item}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
-
-export default SkillsSection;
+}

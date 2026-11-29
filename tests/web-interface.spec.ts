@@ -56,7 +56,8 @@ test("mobile section links close the sheet and reach the destination", async ({ 
   await link.click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page).toHaveURL(/#projects$/);
-  await expect.poll(() => page.locator("#projects").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(80);
+  const headerBottom = await page.locator("header").evaluate(el => el.getBoundingClientRect().bottom);
+  await expect.poll(() => page.locator("#projects").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(headerBottom);
 });
 
 test("skip link targets main after navigation on home, list, and article", async ({ page }) => {
@@ -71,18 +72,39 @@ test("skip link targets main after navigation on home, list, and article", async
   }
 });
 
+test("the homepage exposes its site footer as a contentinfo landmark", async ({ page }) => {
+  await page.goto("/en/");
+  await expect(page.getByRole("contentinfo")).toHaveCount(1);
+});
+
 test("reduced motion leaves content visible and cleans up live animations", async ({ page }) => {
   await page.goto("/en/");
   const content = page.locator(".section-heading, .timeline-heading, .tl-item, .skill-row, .category-grid, .featured-card, .project-card, .blog-card, .contact-item");
   await expect.poll(() => content.evaluateAll(elements => elements.every(el => getComputedStyle(el).opacity === "1"))).toBe(true);
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
-  await expect(page.locator(".hero-scroll")).toHaveCSS("animation-name", "none");
+  const timeline = page.locator("#experience");
+  const fill = timeline.locator(".rail-fill");
+  await expect(timeline.locator(".career-year")).toBeHidden();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.evaluate(() => window.scrollTo({ top: 650, behavior: "instant" }));
-  await expect.poll(() => page.locator(".hero-bg").evaluate(el => getComputedStyle(el).transform)).not.toBe("none");
+  await expect(timeline).toHaveAttribute("data-animated", "true");
+  await page.goto("/en/#experience");
+  await expect(timeline).toHaveAttribute("data-animated", "true");
+  await expect.poll(() => timeline.evaluate(el =>
+    Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop))
+  )).toBeLessThan(1);
+  await expect(timeline.locator(".career-year")).toHaveText("2026");
+  await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBeLessThan(1);
+  await page.evaluate(() => window.scrollBy({ top: 50, behavior: "instant" }));
+  await expect.poll(() => fill.evaluate(el => Math.abs(el.getBoundingClientRect().height - 50))).toBeLessThan(1);
+  for (const [id, year] of [["qualcomm_ft", "2022"], ["uber", "2024"]]) {
+    await page.locator(`.career-chapters a[href="#milestone-${id}"]`).click();
+    await expect(timeline.locator(".career-year")).toHaveText(year);
+    await expect(page.locator(`#milestone-${id}`)).toHaveAttribute("data-current", "true");
+    await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(0);
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".hero-bg")).toHaveCSS("transform", "none");
-  await expect(page.locator(".hero-content")).toHaveCSS("opacity", "1");
+  await expect(timeline.locator(".career-year")).toBeHidden();
+  await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBe(0);
   await expect.poll(() => content.evaluateAll(elements => elements.every(el => getComputedStyle(el).opacity === "1"))).toBe(true);
 });
 

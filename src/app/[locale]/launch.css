@@ -1,0 +1,110 @@
+/* The h-16 navigation row plus the header’s bottom border. */
+.launch > main > section[id]:not(#hero) {
+  scroll-margin-top: calc(16 * var(--spacing) + 1px);
+}
+.launch-hero {
+  --hero-image: url("/images/hero.webp");
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--photo-tint) 92%, transparent) 0%,
+      color-mix(in srgb, var(--photo-tint) 78%, transparent) 38%,
+      var(--hero-edge, transparent) 100%
+    ),
+    linear-gradient(0deg, var(--photo-tint), transparent 27%),
+    var(--hero-image) center 78% / cover no-repeat var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 767px) {
+  .launch-hero {
+    --hero-image: url("/images/hero-mobile.webp");
+    --hero-edge: color-mix(in srgb, var(--photo-tint) 65%, transparent);
+  }
+}
+.chapter-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--line));
+}
+.career-year span {
+  display: inline-block;
+  animation: year-arrives 0.3s ease-out;
+}
+@keyframes year-arrives {
+  from {
+    transform: translateY(14%);
+    opacity: 0.5;
+  }
+}
+.career-rail {
+  --rail-pad: 38px;
+  padding-left: var(--rail-pad);
+}
+.milestone:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(5px - var(--rail-pad));
+  width: 2px;
+  background: var(--line);
+  top: 11px;
+  height: 100%;
+}
+.rail-fill {
+  position: absolute;
+  z-index: 1;
+  left: 5px;
+  width: 2px;
+  height: 0;
+  background: var(--accent-blue);
+  transform-origin: top;
+}
+.milestone-dot {
+  display: block;
+  position: absolute;
+  left: calc(-1 * var(--rail-pad));
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--subtle);
+  z-index: 1;
+}
+.milestone[data-current="true"] .milestone-dot {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue);
+  box-shadow: 0 0 0 5px #83c4ff29;
+}
+
+@media (max-width: 767px) {
+  .career-rail {
+    --rail-pad: 29px;
+  }
+  [data-animated] .career-caption {
+    position: sticky;
+    top: 64px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-block: 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  [data-animated] .career-caption h2 {
+    font-size: clamp(22px, 5.6vw, 36px);
+  }
+}
+.launch :focus-visible {
+  scroll-margin-block-start: 85px;
+}
+
+@media (max-width: 767px) {
+  .career-section :focus-visible {
+    scroll-margin-block-start: 150px;
+  }
+}

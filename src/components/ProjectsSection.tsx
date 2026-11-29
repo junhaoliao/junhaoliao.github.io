@@ -1,181 +1,138 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { HOME_CLASSES } from "@/lib/constants";
 import { useRef } from "react";
-import { useTranslation } from "react-i18next";
-import { gsap, useMotionGSAP } from "@/lib/gsap";
 import Image from "next/image";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { buttonVariants } from "@/components/ui/button";
-import { Github, ExternalLink } from "lucide-react";
-import { SCROLL_TRIGGERS } from "@/lib/constants";
+import { ArrowUpRight } from "lucide-react";
+import { Trans, useTranslation } from "react-i18next";
+import { CardTitle } from "@/components/ui/card";
+import { gsap, useMotionGSAP } from "@/lib/gsap";
 
-const FEATURED_PROJECT = {
-  key: "ictrl",
-  logo: "/images/ictrl-logo.svg",
-  screenshot: "/images/ictrl-screenshot.webp",
-  githubUrl: "https://github.com/junhaoliao/iCtrl",
-  externalUrl: "https://ictrl.ca/",
-} as const;
+const otherProjects = [
+  { key: "github", image: "/images/github-mark.svg", url: "https://github.com/junhaoliao" },
+  { key: "ict", image: "/images/ict-robotics.webp", url: "https://ictziv.weebly.com/" },
+];
 
-const SECONDARY_PROJECTS = [
-  {
-    key: "github",
-    logo: "/images/github-mark.svg",
-    githubUrl: "https://github.com/junhaoliao",
-  },
-  {
-    key: "ict",
-    logo: "/images/ict-robotics.webp",
-    externalUrl: "https://ictziv.weebly.com/",
-  },
-] as const;
-
-type SecondaryProject = (typeof SECONDARY_PROJECTS)[number];
-
-const hasGithubUrl = (p: SecondaryProject): p is SecondaryProject & { githubUrl: string } =>
-  "githubUrl" in p;
-
-const hasExternalUrl = (p: SecondaryProject): p is SecondaryProject & { externalUrl: string } =>
-  "externalUrl" in p;
-
-const ProjectsSection = () => {
+export default function ProjectsSection() {
   const { t } = useTranslation();
-  const container = useRef<HTMLElement>(null);
-
-  useMotionGSAP(
-    () => {
-      gsap.fromTo(".section-heading",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
-          scrollTrigger: { trigger: container.current, start: SCROLL_TRIGGERS.HEADING, toggleActions: "play none none reverse" },
-        },
-      );
-
-      gsap.fromTo(".featured-card",
-        { opacity: 0, y: 40, scale: 0.97 },
-        {
-          opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power2.out",
-          scrollTrigger: { trigger: ".featured-card", start: SCROLL_TRIGGERS.HEADING, toggleActions: "play none none reverse" },
-        },
-      );
-
-      gsap.fromTo(".project-card",
-        { opacity: 0, y: 40, scale: 0.95 },
-        {
-          opacity: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.7, ease: "power2.out",
-          scrollTrigger: { trigger: ".project-card", start: SCROLL_TRIGGERS.HEADING, toggleActions: "play none none reverse" },
-        },
-      );
-    },
-    container,
-  );
+  const section = useRef<HTMLElement>(null);
+  useMotionGSAP(() => {
+    gsap.fromTo(
+      ".ictrl-display",
+      { scale: 0.92, rotateX: 7 },
+      {
+        scale: 1,
+        rotateX: 0,
+        ease: "none",
+        scrollTrigger: { trigger: ".ictrl-display", start: "top 92%", end: "center 62%", scrub: true },
+      },
+    );
+  }, section);
 
   return (
-    <section id="projects" ref={container} className="py-32 lg:py-40 bg-background">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="section-heading mb-10 sm:mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-3">
-            {t("projects.featured_label")}
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            {t("projects.title")}
-          </h2>
-        </div>
-
-        <Card className="featured-card mb-8 grid grid-cols-1 lg:grid-cols-2 gap-0 p-0">
-          <div className="p-8 sm:p-10 lg:p-12 flex flex-col justify-center gap-6">
-            <CardHeader className="p-0 gap-4">
-              <div className="flex items-center gap-3">
-                <Image
-                  src={FEATURED_PROJECT.logo}
-                  alt={t(`projects.items.${FEATURED_PROJECT.key}.name`)}
-                  width={48}
-                  height={48}
-                  className="size-12 object-contain"
-                />
-                <CardTitle role="heading" aria-level={3}>
-                  {t(`projects.items.${FEATURED_PROJECT.key}.name`)}
-                </CardTitle>
-              </div>
-              <CardDescription>
-                {t(`projects.items.${FEATURED_PROJECT.key}.description`)}
-              </CardDescription>
-            </CardHeader>
-            <CardFooter className="p-0 flex-wrap gap-3">
-              <a href={FEATURED_PROJECT.githubUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
-                <Github data-icon="inline-start" />
-                {t("projects.view_github")}
-              </a>
-              <a href={FEATURED_PROJECT.externalUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline" })}>
-                <ExternalLink data-icon="inline-start" />
-                {t("projects.view_link")}
-              </a>
-            </CardFooter>
-          </div>
-
-          <CardContent className="relative min-h-[200px] lg:min-h-0 p-0">
-            <Image
-              src={FEATURED_PROJECT.screenshot}
-              alt="iCtrl screenshot"
-              fill
-              className="object-cover brightness-75 saturate-75"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-card/60 via-card/20 to-transparent" />
-          </CardContent>
-        </Card>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {SECONDARY_PROJECTS.map((project) => {
-            const desc = t(`projects.items.${project.key}.description`);
-            return (
-              <Card
-                key={project.key}
-                className="project-card flex flex-col"
+    <section id="projects" className={cn(HOME_CLASSES.section, "bg-(--surface)")} ref={section}>
+      <div className={HOME_CLASSES.wrap}>
+        <h2 className={cn(HOME_CLASSES.heading, "section-heading mb-[clamp(32px,5vh,68px)]")}>
+          {t("projects.title")}
+        </h2>
+        <article
+          id="ictrl"
+          className="featured-card grid scroll-mt-20 items-center gap-[clamp(26px,4vw,68px)] rounded-[18px] bg-(--paper) p-[clamp(25px,4.2vw,68px)] perspective-[1400px] md:grid-cols-[.72fr_1.28fr] md:rounded-[28px]"
+        >
+          <div>
+            <CardTitle className="flex items-center gap-3.5 text-[clamp(38px,4vw,62px)] leading-none font-[550] tracking-[-.065em]">
+              <Image src="/images/ictrl-logo.svg" width={46} height={46} alt="" />
+              iCtrl
+            </CardTitle>
+            <p className="mt-5 text-[clamp(17px,1.55vw,23px)] leading-[1.45] text-(--subtle)">
+              {t("projects.items.ictrl.description")}
+            </p>
+            <a
+              className="mt-3.5 inline-block leading-normal text-(--accent-blue) underline [&_svg]:inline [&_svg]:size-[1em] [&_svg]:align-middle"
+              href="https://www.ece.utoronto.ca/simplifying-lab-access-for-students-at-the-university-of-toronto/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Simplifying Lab Access for Students at the University of Toronto - ece.utoronto.ca{" "}
+              <ArrowUpRight />
+            </a>
+            <div className="mt-[29px] flex flex-wrap items-center gap-6">
+              <a
+                className={cn(HOME_CLASSES.action, "underline")}
+                href="https://ictrl.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src={project.logo}
-                      alt={t(`projects.items.${project.key}.name`)}
-                      width={40}
-                      height={40}
-                      className="size-10 object-contain shrink-0"
+                {t("projects.view_link")} iCtrl <ArrowUpRight />
+              </a>
+              <a
+                className={cn(HOME_CLASSES.action, "underline")}
+                href="https://github.com/junhaoliao/iCtrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub <ArrowUpRight />
+              </a>
+            </div>
+          </div>
+          <div className="ictrl-display rounded-lg border border-[#687482] bg-[#171819] p-1 shadow-[0_14px_25px_#0005] md:rounded-[13px] md:p-2">
+            <Image
+              src="/images/ictrl-screenshot.webp"
+              className="w-full rounded-md"
+              width={1920}
+              height={1028}
+              alt="iCtrl"
+              sizes="(max-width: 767px) 84vw, 56vw"
+            />
+          </div>
+        </article>
+        <div className="mt-[42px] grid gap-[clamp(32px,7vw,110px)] md:grid-cols-2 md:gap-x-6">
+          <div>
+            <h3 className="mb-3 text-xl/normal font-semibold tracking-[-.035em]">
+              {t("hero.publications_label")}
+            </h3>
+            <p className="mb-3 leading-[1.6] text-(--subtle)">
+              <Trans
+                i18nKey="hero.publications.asee"
+                components={{
+                  paper: (
+                    <a
+                      className="underline"
+                      href="https://peer.asee.org/wip-ictrl-a-remote-login-software-application"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     />
-                    <CardTitle>
-                      {t(`projects.items.${project.key}.name`)}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-
-                {desc && (
-                  <CardContent className="flex-1">
-                    <p className="text-sm text-muted-foreground">{desc}</p>
-                  </CardContent>
-                )}
-
-                <CardFooter className="gap-2 mt-auto pt-4">
-                  {hasGithubUrl(project) && (
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
-                      <Github data-icon="inline-start" />
-                      {t("projects.view_github")}
-                    </a>
-                  )}
-                  {hasExternalUrl(project) && (
-                    <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
-                      <ExternalLink data-icon="inline-start" />
-                      {t("projects.view_link")}
-                    </a>
-                  )}
-                </CardFooter>
-              </Card>
-            );
-          })}
+                  ),
+                }}
+              />
+            </p>
+          </div>
+          <div>
+            {otherProjects.map((project) => (
+              <a
+                key={project.key}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-card group flex min-h-[68px] items-center gap-3 border-b border-(--line)"
+              >
+                <Image
+                  src={project.image}
+                  width={39}
+                  height={39}
+                  className="rounded-lg bg-white object-contain p-1"
+                  alt=""
+                />
+                <CardTitle className="flex-1 text-xl/normal font-semibold tracking-[-.035em] group-hover:underline">
+                  {t(`projects.items.${project.key}.name`)}
+                </CardTitle>
+                <ArrowUpRight aria-hidden="true" className="size-[17px] shrink-0" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default ProjectsSection;
+}

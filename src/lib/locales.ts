@@ -41,7 +41,7 @@ export const LOCALE_SUFFIXES: Record<string, string> = {
 };
 
 /** Section IDs on the home page (in display order). */
-export const NAV_SECTIONS = ["experience", "skills", "projects", "blog", "contact"] as const;
+export const NAV_SECTIONS = ["projects", "experience", "skills", "blog", "contact"] as const;
 
 export const STORAGE_KEY = "junhao-lang";
 

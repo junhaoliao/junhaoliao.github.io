@@ -1,3 +1,4 @@
+import { getDictionary } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -31,10 +32,11 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
   const post = variants[i18nCode];
   if (!post) return {};
 
+  const dictionary = getDictionary(locale as UrlLocale);
   const available = new Set(Object.keys(variants));
 
   return {
-    title: `${post.title} — Junhao Liao`,
+    title: `${post.title} — ${dictionary.hero.name}`,
     description: post.description,
     alternates: {
       canonical: `/${locale}/blog/${slug}/`,
@@ -72,7 +74,7 @@ const LocalizedBlogPostPage = async ({ params }: Props) => {
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft className="size-4" />
-            Back to Blog
+            {getDictionary(locale as UrlLocale).blog.back_to_blog}
           </Link>
           <BlogPostClient
             post={post}

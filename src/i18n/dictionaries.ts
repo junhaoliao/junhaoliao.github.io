@@ -29,4 +29,4 @@ const dictionaries: Record<UrlLocale, ResourceLanguage> = {
   "zh-Hant": withFallback(en, zhHant),
 };
 
-export const getDictionary = (locale: UrlLocale) => dictionaries[locale];
+export const getDictionary = (locale: UrlLocale) => dictionaries[locale] as typeof en;

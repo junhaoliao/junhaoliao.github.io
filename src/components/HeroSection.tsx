@@ -1,116 +1,117 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+import { HOME_CLASSES } from "@/lib/constants";
 import { useRef } from "react";
 import Image from "next/image";
-import { useTranslation, Trans } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
+import { ArrowDownRight, MapPin } from "lucide-react";
 import { gsap, useMotionGSAP } from "@/lib/gsap";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
 
-const HeroSection = () => {
+const chapters = [
+  { id: "yscope_mgr", name: "YScope" },
+  { id: "uber", name: "Uber", year: "2024" },
+  { id: "qualcomm_ft", name: "Qualcomm", year: "2022" },
+];
+
+export default function HeroSection() {
   const { t } = useTranslation();
-  const container = useRef<HTMLElement>(null);
+  const hero = useRef<HTMLElement>(null);
 
-  useMotionGSAP(
-    () => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".hero-tagline", { opacity: 0, y: 30, duration: 0.7 })
-        .from(".hero-cta", { opacity: 0, y: 20, duration: 0.6 }, "-=0.3")
-        .from(".hero-scroll", { opacity: 0, duration: 0.5 }, "-=0.2");
-
-      gsap.to(".hero-bg", {
-        yPercent: 20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      gsap.to(".hero-content", {
-        opacity: 0,
-        y: -40,
-        ease: "none",
-        scrollTrigger: {
-          trigger: container.current,
-          start: "60% top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    },
-    container,
-  );
+  useMotionGSAP(() => {
+    gsap.from(".hero-content > *, .hero-portrait", {
+      y: 18,
+      duration: 0.8,
+      stagger: 0.055,
+      ease: "power3.out",
+      clearProps: "transform",
+    });
+    gsap.from(".chapter-track", {
+      scaleX: 0,
+      duration: 1,
+      ease: "power2.inOut",
+      transformOrigin: "left",
+      clearProps: "transform",
+    });
+  }, hero);
 
   return (
-    <section
-      id="hero"
-      ref={container}
-      className="relative min-h-svh flex flex-col items-center justify-center overflow-hidden"
-    >
-      <div className="hero-bg absolute inset-0 z-0 will-change-transform">
-        <Image
-          src="/images/hero.webp"
-          alt=""
-          fill
-          priority
-          className="object-cover scale-110"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-photo-scrim/50" />
-      </div>
-
-      <div className="hero-content relative z-10 flex flex-col items-center text-center px-4 sm:px-6 [text-shadow:0_1px_8px_var(--photo-text-shadow)]">
-        <div className="hero-portrait relative size-28 sm:size-32 md:size-36 mb-6 sm:mb-8">
+    <section ref={hero} id="hero" className="hero launch-hero" data-enter="">
+      <div
+        className={cn(
+          HOME_CLASSES.wrap,
+          "grid min-h-svh grid-rows-[1fr_auto] gap-7 pt-[94px] pb-[30px] max-[371px]:pt-20 md:gap-[clamp(26px,6vh,72px)] md:pt-[max(96px,13svh)] md:pb-[clamp(28px,6vh,64px)]",
+        )}
+      >
+        <div className="grid content-center items-center gap-[18px] md:grid-cols-[minmax(0,1fr)_minmax(180px,300px)] md:gap-[clamp(32px,7vw,120px)]">
+          <div className="hero-content">
+            <p
+              className={cn(
+                HOME_CLASSES.date,
+                "flex items-center gap-[7px] max-md:text-xs",
+              )}
+            >
+              <MapPin aria-hidden="true" className="size-[1em] shrink-0" />
+              {t("hero.location")}
+            </p>
+            <h1 className="mt-3 mb-2.5 text-[clamp(56px,13vw,90px)] font-[570] leading-[.99] tracking-[-.08em] md:mt-[22px] md:mb-[18px] md:text-[clamp(68px,8.5vw,132px)]">
+              {t("hero.name")}
+            </h1>
+            <p className="text-[clamp(20px,5.2vw,27px)] tracking-[-.045em] text-(--accent-blue) md:text-[clamp(21px,2.1vw,32px)]">
+              {t("hero.role")}
+            </p>
+            <p className="mt-3.5 max-w-[43ch] text-[clamp(16px,1.37vw,21px)] leading-[1.48] text-(--subtle)">
+              <Trans
+                i18nKey="hero.tagline"
+                components={{
+                  project: <a href="#ictrl" className="text-(--accent-blue) underline" />,
+                }}
+              />
+            </p>
+            <div className="mt-[19px] flex flex-wrap items-center gap-[18px] md:mt-[29px] md:gap-6">
+              <a
+                className={cn(
+                  HOME_CLASSES.action,
+                  "rounded-full bg-(--ink) px-[19px] py-[9px] text-(--paper) hover:bg-(--accent-blue) motion-safe:transition motion-safe:hover:-translate-y-0.5",
+                )}
+                href="#contact"
+              >
+                {t("hero.cta")} <ArrowDownRight />
+              </a>
+            </div>
+          </div>
           <Image
+            className="hero-portrait row-start-1 block h-auto w-[clamp(86px,min(26vw,15svh),140px)] rounded-[17px] md:row-auto md:w-full md:rounded-3xl"
             src="/images/portrait.webp"
-            alt="Junhao Liao"
-            fill
+            width={300}
+            height={300}
             priority
-            className="object-cover rounded-full ring-4 ring-photo-foreground/20 shadow-2xl"
-            sizes="(max-width: 640px) 112px, (max-width: 768px) 128px, 144px"
+            alt={t("hero.name")}
           />
         </div>
-
-        <h1 className="hero-name text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] font-bold text-photo-foreground tracking-tighter leading-none [text-shadow:0_2px_12px_var(--photo-title-shadow)]">
-          {t("hero.name")}
-        </h1>
-
-        <p className="hero-tagline mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-photo-foreground/75 font-light tracking-wide max-w-2xl">
-          <Trans
-            i18nKey="hero.tagline"
-            components={{
-              link: (
-                <a
-                  href="https://ictrl.ca/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-photo-foreground transition-colors"
-                  aria-label="iCtrl"
-                />
-              ),
-            }}
-          />
-        </p>
-
-        <div className="hero-cta mt-8 sm:mt-10">
-          <a
-            href="#contact"
-            className={cn(buttonVariants({ size: "lg" }), "rounded-full px-10")}
-          >
-            {t("hero.cta")}
-          </a>
-        </div>
-      </div>
-
-      <div aria-hidden="true" className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <ChevronDown className="size-6 text-photo-foreground/50" />
+        <ul className="career-chapters relative grid grid-cols-3" aria-label={t("nav.experience")}>
+          {chapters.map((chapter, index) => (
+            <li key={chapter.id} className="group">
+              {index === 0 && <span className="chapter-track" aria-hidden="true" />}
+              <a
+                href={`#milestone-${chapter.id}`}
+                className="relative flex flex-col gap-1.5 pt-5 pb-0.5 before:absolute before:-top-[3px] before:left-0 before:size-[7px] before:rounded-full before:bg-(--subtle) group-first:before:bg-(--accent-blue)"
+              >
+                <span className={cn(HOME_CLASSES.date, "max-md:text-xs")}>
+                  {chapter.year ?? t("hero.current")}
+                </span>
+                <span className="flex items-center gap-[3px] text-[clamp(17px,4.4vw,23px)] font-medium tracking-[-.045em] group-hover:text-(--accent-blue) md:gap-2.5 md:text-[clamp(19px,2vw,30px)]">
+                  {chapter.name}{" "}
+                  <ArrowDownRight
+                    aria-hidden="true"
+                    className="size-[17px] shrink-0 text-(--accent-blue) motion-safe:transition-transform motion-safe:group-hover:translate-0.5 max-md:w-3.5"
+                  />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

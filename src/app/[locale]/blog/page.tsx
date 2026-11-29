@@ -1,3 +1,4 @@
+import { getDictionary } from "@/i18n/dictionaries";
 import { getAllPosts } from "@/lib/blog";
 import { DEFAULT_LOCALE, URL_TO_INTERNAL, buildLanguageAlternates, type UrlLocale } from "@/lib/locales";
 import Navbar from "@/components/Navbar";
@@ -13,8 +14,9 @@ export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
   const { locale } = await params;
+  const { blog, hero } = getDictionary(locale as UrlLocale);
   return {
-    title: "Blog — Junhao Liao",
+    title: `${blog.title} — ${hero.name}`,
     description: "Projects, tips and life moments from Junhao Liao.",
     alternates: {
       canonical: `/${locale}/blog/`,

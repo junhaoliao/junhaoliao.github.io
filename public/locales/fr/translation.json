@@ -10,16 +10,17 @@
     "ictrl": "iCtrl"
   },
   "hero": {
+    "location": "Toronto, Canada",
     "name": "Junhao Liao",
     "current": "Actuellement",
     "previously": "Précédemment",
     "publications_label": "Publications",
-    "tagline": "Contributeur de <link>iCtrl</link>, une application web de connexion à distance",
+    "role": "Gestionnaire principal en ingénierie chez YScope",
+    "tagline": "Créateur d’<project>iCtrl</project>, une application web simple de connexion à distance.",
     "cta": "Me contacter",
     "roles": {
       "yscope_mgr": "Gestionnaire principal en ingénierie, YScope Inc. <loc>Toronto, Canada</loc>",
-      "yscope_dev": "Développeur logiciel, YScope Inc. <loc>Toronto, Canada</loc>",
-      "ictrl_contributor": "Contributeur de <link>iCtrl</link>, une application web de connexion à distance"
+      "yscope_dev": "Développeur logiciel, YScope Inc. <loc>Toronto, Canada</loc>"
     },
     "previous_roles": {
       "uber": "Ingénieur logiciel contractuel, Uber Technologies, Inc. <loc>(À distance) Seattle, États-Unis</loc>",
@@ -38,7 +39,7 @@
       "qualcomm_intern": "Développement de nouvelles fonctionnalités DP. Amélioration de l'infrastructure de couverture de code avec Parasoft (+10 %). Résolution de problèmes d'analyse statique pour conformité MISRA C."
     },
     "publications": {
-      "asee": "Liao, J., Zhang, H., Li, J., Xu, Y., & Timorabadi, H. (août 2022). WIP - iCtrl - A Remote Login Software Application. Communication présentée à 2022 ASEE Annual Conference & Exposition, Minneapolis, MN."
+      "asee": "Liao, J., Zhang, H., Li, J., Xu, Y., & Timorabadi, H. (août 2022). <paper>WIP - iCtrl - A Remote Login Software Application - peer.asee.org</paper>. Communication présentée à 2022 ASEE Annual Conference & Exposition, Minneapolis, MN."
     }
   },
   "skills": {
@@ -62,8 +63,8 @@
     },
     "categories": {
       "languages": {
-        "title": "Langages",
-        "items": ["Python (FastAPI, Flask, scripting)", "Go", "Java (POO)", "Liaisons FFI (C/Go/Python/JS)"]
+        "title": "Autres langages",
+        "items": ["Python (FastAPI, Flask, scripting)", "Go", "Java", "Liaisons FFI (C/Go/Python/JS)"]
       },
       "infrastructure": {
         "title": "Infrastructure",
@@ -87,15 +88,15 @@
     "items": {
       "ictrl": {
         "name": "iCtrl",
-        "description": "Plus de 70 200 téléchargements (fév. 2026). Connectez-vous facilement au serveur du laboratoire de premier cycle de l'UofT — simplifie le processus fastidieux en 5 secondes."
+        "description": "iCtrl connecte les étudiants aux serveurs de laboratoire de l’Université de Toronto en cinq secondes. Plus de 72 000 téléchargements en novembre 2026."
       },
       "github": {
         "name": "Autres projets sur GitHub",
-        "description": "Embrassez la communauté open-source. Découvrez plus de projets ici."
+        "description": "Logiciels et outils libres."
       },
       "ict": {
         "name": "Site web ICT de Junhao",
-        "description": "S'amuser à construire des robots."
+        "description": "Projets et montages robotiques."
       }
     }
   },
@@ -141,7 +142,7 @@
   },
   "contact": {
     "title": "Me contacter",
-    "location": "Markham, Ontario, Canada",
+    "location": "Richmond Hill, Ontario, Canada",
     "email": "junhao@junhao.ca",
     "wechat": "WeChat : junhao_ca",
     "wechat_qr_hint": "Survolez pour afficher le QR code",

@@ -10,16 +10,17 @@
     "ictrl": "iCtrl"
   },
   "hero": {
+    "location": "加拿大多伦多",
     "name": "廖俊昊",
     "current": "目前",
     "previously": "过往",
     "publications_label": "学术发表",
-    "tagline": "<link>iCtrl</link> 开发者，一款简洁的远程连接应用程序",
+    "role": "YScope 高级工程经理",
+    "tagline": "<project>iCtrl</project> 作者。这是一款简单的远程连接网页应用。",
     "cta": "联系我",
     "roles": {
       "yscope_mgr": "高级工程经理，YScope Inc. <loc>加拿大多伦多</loc>",
-      "yscope_dev": "软件开发工程师，YScope Inc. <loc>加拿大多伦多</loc>",
-      "ictrl_contributor": "<link>iCtrl</link> 开发者，一款简洁的远程连接应用程序"
+      "yscope_dev": "软件开发工程师，YScope Inc. <loc>加拿大多伦多</loc>"
     },
     "previous_roles": {
       "uber": "软件工程合同工，Uber Technologies, Inc. <loc>（远程）美国西雅图</loc>",
@@ -38,7 +39,7 @@
       "qualcomm_intern": "新 DP 功能开发。使用 Parasoft 改进代码覆盖率基础设施（+10%）。解决静态分析问题以符合 MISRA C 标准。"
     },
     "publications": {
-      "asee": "Liao, J., Zhang, H., Li, J., Xu, Y., & Timorabadi, H. (2022年8月). WIP - iCtrl - A Remote Login Software Application. 发表于 2022 ASEE Annual Conference & Exposition，明尼阿波利斯，明尼苏达州。"
+      "asee": "Liao, J., Zhang, H., Li, J., Xu, Y., & Timorabadi, H. (2022年8月). <paper>WIP - iCtrl - A Remote Login Software Application - peer.asee.org</paper>. 发表于 2022 ASEE Annual Conference & Exposition，明尼阿波利斯，明尼苏达州。"
     }
   },
   "skills": {
@@ -62,8 +63,8 @@
     },
     "categories": {
       "languages": {
-        "title": "编程语言",
-        "items": ["Python (FastAPI、Flask、脚本)", "Go", "Java (面向对象)", "FFI 绑定 (C/Go/Python/JS)"]
+        "title": "其他编程语言",
+        "items": ["Python (FastAPI、Flask、脚本)", "Go", "Java", "FFI 绑定 (C/Go/Python/JS)"]
       },
       "infrastructure": {
         "title": "基础设施",
@@ -87,27 +88,27 @@
     "items": {
       "ictrl": {
         "name": "iCtrl",
-        "description": "截至 2026 年 2 月，已有超过 70,200 次下载。轻松连接至多伦多大学本科实验室服务器，将繁琐的过程简化为 5 秒。"
+        "description": "使用 iCtrl，学生可在五秒内连接多伦多大学的实验室服务器。截至 2026 年 11 月，累计下载量已超过 72,000 次。"
       },
       "github": {
         "name": "GitHub 上的其他项目",
-        "description": "拥抱开源社区，在这里查看更多项目。"
+        "description": "开源软件和工具。"
       },
       "ict": {
-        "name": "Junhao 的 ICT 网站",
-        "description": "享受构建机器人的乐趣。"
+        "name": "Junhao's ICT Website",
+        "description": "机器人项目与制作记录。"
       }
     }
   },
   "timeline": {
-    "title": "工作经历 & 教育"
+    "title": "工作经历与学历"
   },
   "education": {
     "title": "教育",
     "items": {
       "uoft": {
         "name": "多伦多大学",
-        "degree": "应用科学学士 + PEY",
+        "degree": "应用科学学士（PEY 实习）",
         "years": "2017 – 2022",
         "location": "加拿大安大略省",
         "details": "计算机工程，副修：商科\n\n荣誉：助教奖（2021、2022），Select Equity Group 设计奖（$16,853/4），Betz 入学奖学金"
@@ -141,7 +142,7 @@
   },
   "contact": {
     "title": "联系我",
-    "location": "加拿大安大略省万锦市",
+    "location": "加拿大安大略省列治文山市",
     "email": "junhao@junhao.ca",
     "wechat": "微信：junhao_ca",
     "wechat_qr_hint": "悬停显示二维码",

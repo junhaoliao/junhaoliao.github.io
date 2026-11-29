@@ -17,6 +17,9 @@ interface ContactItem {
   extra?: React.ReactNode;
 }
 
+const contactLinkClass =
+  "contact-item h-auto min-h-11 gap-3 px-0 py-[7px] text-sm font-medium whitespace-normal text-inherit has-data-[icon=inline-start]:pl-0 hover:bg-transparent hover:text-inherit hover:underline dark:hover:bg-transparent md:text-[15px]";
+
 const ContactLink = ({ item }: { item: ContactItem }) => {
   if (item.extra) return item.extra;
   const Icon = item.icon;
@@ -25,7 +28,12 @@ const ContactLink = ({ item }: { item: ContactItem }) => {
       href={item.href}
       target={item.href?.startsWith("http") ? "_blank" : undefined}
       rel={item.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-      className={cn(buttonVariants({ variant: "ghost" }), "contact-item gap-3")}
+      className={cn(
+        buttonVariants({ variant: "ghost" }),
+        contactLinkClass,
+        item.id === "email" &&
+          "email-action mb-2 min-h-[50px] gap-2.5 rounded-full bg-(--accent-blue) px-5 py-3 text-[17px] md:text-[clamp(17px,1.6vw,22px)] leading-[1.25] font-semibold tracking-[-.035em] text-(--paper) has-data-[icon=inline-start]:pl-5 hover:bg-(--accent-blue) hover:text-(--paper) hover:no-underline hover:brightness-95 dark:hover:bg-(--accent-blue)",
+      )}
     >
       <Icon data-icon="inline-start" />
       <span>{item.label}</span>
@@ -37,36 +45,30 @@ const ContactSection = () => {
   const { t } = useTranslation();
   const container = useRef<HTMLElement>(null);
 
-  useMotionGSAP(
-    () => {
-      gsap.to(".contact-bg", {
-        yPercent: 15,
-        ease: "none",
+  useMotionGSAP(() => {
+    gsap.fromTo(
+      ".contact-title, .contact-item",
+      { y: 15 },
+      {
+        y: 0,
+        stagger: 0.05,
+        duration: 0.7,
+        ease: "power2.out",
         scrollTrigger: {
           trigger: container.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
+          start: "top 75%",
+          toggleActions: "play none none reverse",
         },
-      });
-
-      gsap.fromTo(".contact-item",
-        { opacity: 0, y: 25 },
-        {
-          opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: "power2.out",
-          scrollTrigger: { trigger: container.current, start: "top 75%", toggleActions: "play none none reverse" },
-        },
-      );
-    },
-    container,
-  );
+      },
+    );
+  }, container);
 
   const items: ContactItem[] = [
     {
       id: "location",
       icon: MapPin,
       label: t("contact.location"),
-      href: "https://maps.app.goo.gl/k12U9Lre5H9hfVfAA",
+      href: "https://www.google.ca/maps/place/75+Weldrick+Rd+E,+Richmond+Hill,+ON+L4C+0H9/@43.8634462,-79.4321154,17z/",
     },
     {
       id: "email",
@@ -88,7 +90,7 @@ const ContactSection = () => {
                 href="/images/wechat-qr.webp"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: "ghost" }), "contact-item gap-3")}
+                className={cn(buttonVariants({ variant: "ghost" }), contactLinkClass)}
                 aria-label="WeChat QR code"
               />
             }
@@ -97,9 +99,10 @@ const ContactSection = () => {
             <span>{t("contact.wechat")}</span>
           </HoverCardTrigger>
           <HoverCardContent
-            side="right"
+            side="left"
+            sideOffset={8}
             align="center"
-            className="w-48 p-2"
+            className="w-48 max-w-[calc(50vw-3rem)] p-2"
           >
             <Image
               src="/images/wechat-qr.webp"
@@ -127,30 +130,32 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" ref={container} className="relative py-40 lg:py-48 overflow-hidden">
-      <div className="contact-bg absolute -inset-y-16 inset-x-0 z-0 will-change-transform">
+    <section
+      id="contact"
+      ref={container}
+      className="relative isolate grid min-h-[calc(100svh-4rem-2.75rem-1px)] grid-rows-[minmax(270px,1fr)_auto] overflow-clip bg-[#c2e3ff] text-(--ink) dark:bg-[#29475e]"
+    >
+      <picture className="contact-view relative block min-h-[36svh] min-w-0 overflow-hidden">
+        <source media="(max-width: 767px)" srcSet="/images/contact-mobile.webp" />
         <Image
           src="/images/contact-bg.webp"
           alt=""
           fill
-          className="object-cover scale-110"
           sizes="100vw"
+          className="object-cover object-[center_71%] brightness-[1.06] contrast-[.98]"
         />
-        <div className="absolute inset-0 bg-contact-scrim" />
-      </div>
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="contact-item text-4xl sm:text-5xl lg:text-6xl font-bold text-photo-foreground tracking-tight mb-12 sm:mb-16">
-          {t("contact.title")}
-        </h2>
-
-        <div className="photo-surface flex flex-col gap-5 text-muted-foreground">
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-8">
-            {items.slice(0, 3).map((item) => (
-              <ContactLink key={item.id} item={item} />
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-8">
+      </picture>
+      <div className="relative z-1 mx-auto w-[min(1240px,88vw)] min-w-0 py-[clamp(24px,5.2vh,60px)] md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-6">
+        <div>
+          <ContactLink item={items[0]} />
+          <h2 className="contact-title mt-2 text-[clamp(50px,6.6vw,96px)] leading-[.99] font-[550] tracking-[-.068em]">
+            {t("contact.title")}
+          </h2>
+        </div>
+        <div className="contact-actions mt-[22px] flex flex-col items-end md:mt-0 md:items-start">
+          <ContactLink item={items[1]} />
+          <ContactLink item={items[2]} />
+          <div className="contact-socials flex flex-wrap gap-x-4 md:gap-x-[22px]">
             {items.slice(3).map((item) => (
               <ContactLink key={item.id} item={item} />
             ))}

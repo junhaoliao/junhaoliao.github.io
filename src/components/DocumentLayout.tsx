@@ -13,14 +13,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Junhao Liao - Junhao's Personal Website",
-  description: "Junhao Liao — Software Developer at YScope Inc. Based in Toronto, Canada.",
+  description: "Junhao Liao — Senior Engineering Manager at YScope. Based in Toronto, Canada.",
   // metadataBase is required for resolving relative OG image URLs
   // Using a relative URL works at deploy time; this avoids hardcoding a domain.
   metadataBase: new URL("https://junhao.ca"),
   openGraph: {
     type: "website",
     title: "Junhao Liao - Junhao's Personal Website",
-    description: "Junhao Liao — Software Developer at YScope Inc. Based in Toronto, Canada.",
+    description: "Junhao Liao — Senior Engineering Manager at YScope. Based in Toronto, Canada.",
     images: [
       {
         url: "/og-image.jpg",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Junhao Liao - Junhao's Personal Website",
-    description: "Junhao Liao — Software Developer at YScope Inc. Based in Toronto, Canada.",
+    description: "Junhao Liao — Senior Engineering Manager at YScope. Based in Toronto, Canada.",
     images: ["/og-image.jpg"],
   },
 };

@@ -19,12 +19,18 @@ for (const { locale, dictionary } of locales) {
       await page.goto(`http://127.0.0.1:48762${path}`);
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expect(page.locator("nav")).toContainText(dictionary.nav.experience);
-      if (path === `/${locale}/`) {
+      const nav = page.locator("header nav");
+      await expect(nav.getByRole("link", { name: dictionary.hero.name, exact: true })).toHaveAttribute("href", `/${locale}/#hero`);
+      const home = path === `/${locale}/`;
+      await expect(nav.getByRole("link", { name: dictionary.nav.blog, exact: true })).toHaveAttribute("href", home ? `/${locale}/#blog` : `/${locale}/blog/`);
+      if (home) {
         await expect(page.locator("h1")).toHaveText(dictionary.hero.name);
         await expect(page.locator("#hero")).toContainText(dictionary.hero.cta);
       } else if (path.endsWith("hello-world-2026/")) {
+        await expect(page.getByRole("link", { name: dictionary.blog.back_to_blog })).toHaveAttribute("href", `/${locale}/blog/`);
         await expect(page.locator("article")).toContainText(dictionary.blog.published);
       } else {
+        await expect(page).toHaveTitle(`${dictionary.blog.title} — ${dictionary.hero.name}`);
         await expect(page.locator("main")).toContainText(dictionary.blog.subtitle);
       }
     }

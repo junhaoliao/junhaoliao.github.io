@@ -231,3 +231,39 @@
 .skip-link:focus {
   @apply not-sr-only fixed top-2 left-2 z-[60] rounded-md bg-background px-4 py-2 text-foreground outline-2 outline-offset-2 outline-ring;
 }
+
+/* Shared by the homepage and its fixed navigation. */
+.launch,
+header[data-launch-nav] {
+  --paper: #fcfdff;
+  --surface: #eaf1f8;
+  --ink: #172e46;
+  --subtle: #354c61;
+  --line: #c0cfdc;
+  --accent-blue: #205985;
+  --photo-tint: #f4faff;
+}
+.dark .launch,
+.dark header[data-launch-nav] {
+  --paper: #171f28;
+  --surface: #222e39;
+  --ink: #f0f6fc;
+  --subtle: #c8d8e6;
+  --line: #586b7f;
+  --accent-blue: #a1d1fc;
+  --photo-tint: #132332;
+}
+header[data-launch-nav] {
+  --foreground: var(--ink);
+  --muted-foreground: var(--subtle);
+  --muted: var(--surface);
+  --border: var(--line);
+}
+.launch a:focus-visible,
+header[data-launch-nav] :focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 4px;
+}
+html:has(.launch :focus-visible, [data-launch-nav] :focus-visible) {
+  scroll-behavior: auto;
+}

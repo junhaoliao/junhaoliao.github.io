@@ -17,6 +17,8 @@ const ThemeColor = () => {
     // next-themes applies its class in an effect, after child effects may have run.
     const observer = new MutationObserver(syncColor);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    // Next.js can replace the theme-color tags after the route effect has run.
+    observer.observe(document.head, { childList: true });
     syncColor();
     return () => observer.disconnect();
   }, [pathname]);
