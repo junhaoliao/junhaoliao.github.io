@@ -83,29 +83,55 @@ test("reduced motion leaves content visible and cleans up live animations", asyn
   await expect.poll(() => content.evaluateAll(elements => elements.every(el => getComputedStyle(el).opacity === "1"))).toBe(true);
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   const timeline = page.locator("#experience");
+  const year = timeline.locator(".career-year span");
   const fill = timeline.locator(".rail-fill");
-  await expect(timeline.locator(".career-year")).toBeHidden();
+  await expect(year).toBeVisible();
+  await expect(year).toHaveText("2026");
+  await expect(year).toHaveCSS("animation-name", "none");
+  await expect(fill).toBeHidden();
+  await page.locator('.career-chapters a[href="#milestone-qualcomm_ft"]').click();
+  await expect(year).toHaveText("2022");
+  await expect(timeline.locator("#milestone-qualcomm_ft")).toHaveAttribute("data-current", "true");
+  await expect(year).toHaveCSS("animation-name", "none");
+  await expect(fill).toBeHidden();
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await expect(timeline).toHaveAttribute("data-animated", "true");
+  await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(0);
   await page.goto("/en/#experience");
-  await expect(timeline).toHaveAttribute("data-animated", "true");
   await expect.poll(() => timeline.evaluate(el =>
     Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop))
   )).toBeLessThan(1);
-  await expect(timeline.locator(".career-year")).toHaveText("2026");
+  await expect(year).toHaveText("2026");
+  await expect(year).toHaveCSS("animation-name", "year-arrives");
   await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBeLessThan(1);
   await page.evaluate(() => window.scrollBy({ top: 50, behavior: "instant" }));
   await expect.poll(() => fill.evaluate(el => Math.abs(el.getBoundingClientRect().height - 50))).toBeLessThan(1);
-  for (const [id, year] of [["qualcomm_ft", "2022"], ["uber", "2024"]]) {
+  for (const [id, expectedYear] of [["qualcomm_ft", "2022"], ["uber", "2024"]]) {
     await page.locator(`.career-chapters a[href="#milestone-${id}"]`).click();
-    await expect(timeline.locator(".career-year")).toHaveText(year);
+    await expect(year).toHaveText(expectedYear);
     await expect(page.locator(`#milestone-${id}`)).toHaveAttribute("data-current", "true");
     await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(0);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(timeline.locator(".career-year")).toBeHidden();
-  await expect.poll(() => fill.evaluate(el => el.getBoundingClientRect().height)).toBe(0);
+  await expect(year).toBeVisible();
+  await expect(year).toHaveText("2024");
+  await expect(year).toHaveCSS("animation-name", "none");
+  await expect(fill).toBeHidden();
   await expect.poll(() => content.evaluateAll(elements => elements.every(el => getComputedStyle(el).opacity === "1"))).toBe(true);
+});
+
+test("the timeline year stays in view as the mobile page scrolls with reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/#milestone-qualcomm_ft");
+  const year = page.locator(".career-year span");
+  await expect(year).toHaveText("2022");
+  await expect(year).toBeInViewport();
+  const caption = await page.locator(".career-caption").boundingBox();
+  const milestone = await page.locator("#milestone-qualcomm_ft").boundingBox();
+  expect(milestone!.y).toBeGreaterThanOrEqual(caption!.y + caption!.height);
+
+  await page.locator("#milestone-uber").evaluate(el => el.scrollIntoView());
+  await expect(year).toHaveText("2024");
+  await expect(year).toBeInViewport();
 });
 
 test("theme metadata follows system, manual override and client navigation", async ({ page }) => {

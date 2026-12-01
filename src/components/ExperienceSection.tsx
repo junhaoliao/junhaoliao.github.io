@@ -5,7 +5,8 @@ import { useTranslation, Trans } from "react-i18next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
-import { ScrollTrigger, useMotionGSAP } from "@/lib/gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "@/lib/gsap";
 import { HOME_CLASSES, LOGO_CLASSES } from "@/lib/constants";
 
 type TimelineItem =
@@ -139,6 +140,7 @@ export default function ExperienceSection() {
   const { t } = useTranslation();
   const section = useRef<HTMLElement>(null);
   const rail = useRef<HTMLOListElement>(null);
+  const railFill = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
   const current = TIMELINE_ITEMS[active];
   const activeYear =
@@ -146,17 +148,18 @@ export default function ExperienceSection() {
       ? current.dates.match(/\d{4}/)?.[0]
       : t(`education.items.${current.educationKey}.years`).match(/\d{4}/g)?.at(-1);
 
-  useMotionGSAP(() => {
-    if (!rail.current) return;
-    const element = section.current!;
-    element.dataset.animated = "true";
-    const rows = Array.from(rail.current.children) as HTMLElement[];
+  useGSAP(() => {
+    const element = section.current;
+    const list = rail.current;
+    const fill = railFill.current;
+    if (!element || !list || !fill) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const rows = Array.from(list.children);
     const dots = rows.map((row) => row.querySelector<HTMLElement>(".milestone-dot")!);
-    const fill = section.current!.querySelector<HTMLElement>(".rail-fill")!;
     let stops: number[] = [];
     let length = 0;
     const measure = () => {
-      const railTop = rail.current!.getBoundingClientRect().top;
+      const railTop = list.getBoundingClientRect().top;
       stops = dots.map((dot) => dot.getBoundingClientRect().top + dot.offsetHeight / 2 - railTop);
       length = stops.at(-1)! - stops[0];
 
@@ -168,14 +171,17 @@ export default function ExperienceSection() {
       fill.style.height = `${length}px`;
       element.style.setProperty("--milestone-inset", `${milestoneInset}px`);
     };
-    const update = ({ progress }: ScrollTrigger) => {
-      const cursor = stops[0] + progress * length;
+    const updateFill = ({ progress }: ScrollTrigger) => {
+      if (motion.matches) fill.style.transform = `scaleY(${progress})`;
+    };
+    const update = (trigger: ScrollTrigger) => {
+      const cursor = stops[0] + trigger.progress * length;
       // Fragment navigation rounds the scroll destination to a whole pixel.
       setActive(stops.findLastIndex((stop) => stop <= cursor + 1));
-      fill.style.transform = `scaleY(${progress})`;
+      updateFill(trigger);
     };
     measure();
-    ScrollTrigger.create({
+    const trigger = ScrollTrigger.create({
       trigger: element,
       start: () => `top ${getComputedStyle(element).scrollMarginTop}`,
       end: () => `+=${length}`,
@@ -183,19 +189,20 @@ export default function ExperienceSection() {
       onRefresh: update,
       onUpdate: update,
     });
+    const syncMotion = () => updateFill(trigger);
+    motion.addEventListener("change", syncMotion);
     return () => {
-      delete element.dataset.animated;
+      motion.removeEventListener("change", syncMotion);
       element.style.removeProperty("--milestone-inset");
       fill.removeAttribute("style");
-      setActive(0);
     };
-  }, section);
+  }, { scope: section });
 
   return (
     <section
       id="experience"
       ref={section}
-      className="career-section group/career bg-(--paper) text-(--ink)"
+      className="career-section bg-(--paper) text-(--ink)"
     >
       <div
         className={cn(
@@ -208,14 +215,14 @@ export default function ExperienceSection() {
             {t("timeline.title")}
           </h2>
           <div
-            className="career-year mt-[clamp(22px,6vh,70px)] hidden overflow-hidden text-[clamp(76px,9vw,154px)] leading-none tracking-[-.09em] text-(--accent-blue) tabular-nums group-data-animated/career:block max-md:mt-0 max-md:shrink-0 max-md:text-[38px]"
+            className="career-year mt-[clamp(22px,6vh,70px)] overflow-hidden text-[clamp(76px,9vw,154px)] leading-none tracking-[-.09em] text-(--accent-blue) tabular-nums max-md:mt-0 max-md:shrink-0 max-md:text-[38px]"
             aria-hidden="true"
           >
             <span key={activeYear}>{activeYear}</span>
           </div>
         </div>
         <div className="relative">
-          <span className="rail-fill" aria-hidden="true" />
+          <span ref={railFill} className="rail-fill hidden motion-safe:block" aria-hidden="true" />
           <ol ref={rail} className="career-rail">
             {TIMELINE_ITEMS.map((item, index) => {
               const education = item.type === "education" ? `education.items.${item.educationKey}` : "";
