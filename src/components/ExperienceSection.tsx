@@ -218,11 +218,17 @@ export default function ExperienceSection() {
             className="career-year mt-[clamp(22px,6vh,70px)] overflow-hidden text-[clamp(76px,9vw,154px)] leading-none tracking-[-.09em] text-(--accent-blue) tabular-nums max-md:mt-0 max-md:shrink-0 max-md:text-[38px]"
             aria-hidden="true"
           >
-            <span key={activeYear}>{activeYear}</span>
+            <span key={activeYear} className="inline-block motion-safe:animate-[year-arrives_300ms_ease-out]">
+              {activeYear}
+            </span>
           </div>
         </div>
         <div className="relative">
-          <span ref={railFill} className="rail-fill hidden motion-safe:block" aria-hidden="true" />
+          <span
+            ref={railFill}
+            className="rail-fill absolute left-(--rail-line-left) z-1 hidden h-0 w-(--rail-line-width) origin-top bg-(--accent-blue) [transform:scaleY(0)] motion-safe:block"
+            aria-hidden="true"
+          />
           <ol ref={rail} className="career-rail">
             {TIMELINE_ITEMS.map((item, index) => {
               const education = item.type === "education" ? `education.items.${item.educationKey}` : "";

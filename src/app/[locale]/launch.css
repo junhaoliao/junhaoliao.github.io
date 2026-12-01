@@ -43,9 +43,6 @@
     transform-origin: left;
     animation: chapter-track-arrives 1s ease-in-out;
   }
-  .career-year span {
-    animation: year-arrives 0.3s ease-out;
-  }
 }
 @keyframes hero-arrives {
   from { transform: translateY(18px); }
@@ -53,14 +50,15 @@
 @keyframes chapter-track-arrives {
   from { transform: scaleX(0); }
 }
-.career-year span {
-  display: inline-block;
-}
 @keyframes year-arrives {
   from {
     transform: translateY(14%);
     opacity: 0.5;
   }
+}
+.career-section {
+  --rail-line-left: 5px;
+  --rail-line-width: 2px;
 }
 .career-rail {
   --rail-pad: 38px;
@@ -69,21 +67,11 @@
 .milestone:not(:last-child)::before {
   content: "";
   position: absolute;
-  left: calc(5px - var(--rail-pad));
-  width: 2px;
+  left: calc(var(--rail-line-left) - var(--rail-pad));
+  width: var(--rail-line-width);
   background: var(--line);
   top: 11px;
   height: 100%;
-}
-.rail-fill {
-  position: absolute;
-  z-index: 1;
-  left: 5px;
-  width: 2px;
-  height: 0;
-  background: var(--accent-blue);
-  transform: scaleY(0);
-  transform-origin: top;
 }
 .milestone-dot {
   display: block;
