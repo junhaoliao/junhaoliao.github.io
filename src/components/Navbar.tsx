@@ -61,7 +61,7 @@ const Navbar = () => {
             <ExternalLink data-icon="inline-end" />
           </a>
 
-          <Separator orientation="vertical" className="h-5 mx-1 self-center" />
+          <Separator orientation="vertical" className="h-5 mx-1 data-vertical:self-center" />
 
           <div className="flex items-center gap-1 text-foreground">
             <LanguageSwitcher />
